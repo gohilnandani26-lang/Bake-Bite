@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  Croissant,
   Heart,
   Menu,
   Search,
@@ -71,9 +70,8 @@ export default function Navbar() {
           onClick={(e) => handleNavClick(e, NAV_LINKS[0])}
           className="group flex items-center gap-2.5 focus:outline-none"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full  shadow-sm transition-transform duration-300 group-hover:scale-105 ">
-            
-            <img src='logo.png' alt='logo' />
+          <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full shadow-sm transition-transform duration-300 group-hover:scale-105">
+            <img src="/logo.png" alt="Bake & Bite logo" className="h-full w-full object-contain" />
           </span>
           <div className="leading-none">
             <span className="block font-display text-xl font-bold tracking-tight text-chocolate sm:text-2xl">

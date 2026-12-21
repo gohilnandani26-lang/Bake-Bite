@@ -1,6 +1,7 @@
 import { Link, Route, Routes } from 'react-router-dom'
 import { ArrowLeft, Clock } from 'lucide-react'
 import HomePage from '../pages/HomePage'
+import AboutPage from '../pages/AboutPage'
 
 function UpcomingPageNotice({ pageName }) {
   return (
@@ -13,8 +14,8 @@ function UpcomingPageNotice({ pageName }) {
           {pageName} Page — Coming Next
         </h1>
         <p className="mt-2.5 text-sm leading-relaxed text-chocolate-muted">
-          Following our page-by-page build schedule, only the Home Page is implemented right
-          now. Once approved, we will craft the {pageName} page next.
+          Following our page-by-page build schedule, this page has not been built yet. Once
+          approved, we will craft the {pageName} page next.
         </p>
         <Link
           to="/"
@@ -32,7 +33,7 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/about" element={<UpcomingPageNotice pageName="About Us" />} />
+      <Route path="/about" element={<AboutPage />} />
       <Route path="/shop" element={<UpcomingPageNotice pageName="Shop" />} />
       <Route path="/categories" element={<UpcomingPageNotice pageName="Categories" />} />
       <Route path="/contact" element={<UpcomingPageNotice pageName="Contact" />} />

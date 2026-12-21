@@ -59,18 +59,7 @@ export default function SpecialOffers() {
 
             {/* Promo Code Pill + CTA */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={handleCopyCode}
-                className="inline-flex items-center gap-2.5 rounded-full border-2 border-dashed border-chocolate/40 bg-pure px-5 py-3 text-sm font-bold tracking-wider text-chocolate transition hover:border-caramel"
-              >
-                <span>{PROMO_CODE}</span>
-                {copied ? (
-                  <Check className="h-4 w-4 text-emerald-600" />
-                ) : (
-                  <Copy className="h-4 w-4 text-caramel-dark" />
-                )}
-              </button>
+
 
               <button
                 type="button"
