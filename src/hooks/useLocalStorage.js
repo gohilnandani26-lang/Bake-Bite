@@ -1,0 +1,26 @@
+import { useEffect, useState } from 'react'
+
+/**
+ * React state hook synchronized with localStorage safely.
+ */
+export function useLocalStorage(key, initialValue) {
+  const [value, setValue] = useState(() => {
+    try {
+      const stored = window.localStorage.getItem(key)
+      return stored ? JSON.parse(stored) : initialValue
+    } catch {
+      return initialValue
+    }
+  })
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value))
+    } catch {
+      // Ignore storage quota or privacy mode errors gracefully
+    }
+  }, [key, value])
+
+  return [value, setValue]
+}
+

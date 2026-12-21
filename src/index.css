@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  /* Bake & Bite Brand Palette */
+  --color-cream: #FFF5E8;
+  --color-cream-soft: #FFFBF5;
+  --color-cream-deep: #F6E6D2;
+  --color-chocolate: #6B3E26;
+  --color-chocolate-dark: #4A2918;
+  --color-chocolate-muted: #7C5B47;
+  --color-pink-soft: #E8B7B7;
+  --color-pink-blush: #F5E1E1;
+  --color-pink-deep: #D49595;
+  --color-caramel: #C68B59;
+  --color-caramel-dark: #A66E3E;
+  --color-pure: #FFFFFF;
+
+  /* Typography */
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Warm bakery shadows */
+  --shadow-soft: 0 8px 30px -12px rgba(74, 41, 24, 0.12);
+  --shadow-card: 0 12px 32px -14px rgba(107, 62, 38, 0.14);
+  --shadow-hover: 0 20px 44px -16px rgba(74, 41, 24, 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-chocolate);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-cream);
+    color: var(--color-chocolate);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9BDA0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-caramel);
+}
