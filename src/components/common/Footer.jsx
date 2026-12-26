@@ -4,15 +4,15 @@ import { Croissant, Mail, MapPin, Phone, Clock } from 'lucide-react'
 const QUICK_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
-  { label: 'Shop All', to: '/shop', sectionId: 'featured-products' },
-  { label: 'Categories', to: '/categories', sectionId: 'categories' },
+  { label: 'Shop All', to: '/shop' },
+  { label: 'Categories', to: '/categories' },
   { label: 'Contact', to: '/contact' },
 ]
 
 const SUPPORT_LINKS = [
   { label: 'Delivery Information', to: '/contact' },
   { label: 'Custom Celebration Cakes', to: '/contact' },
-  { label: 'Track Your Order', to: '/account' },
+  { label: 'Order Help & FAQs', to: '/contact' },
   { label: 'Freshness Guarantee', to: '/about' },
   { label: 'Pickup Locations', to: '/contact' },
 ]

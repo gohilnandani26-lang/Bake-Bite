@@ -13,13 +13,7 @@ export default function QualityPromiseBanner() {
   const navigate = useNavigate()
 
   const handleExploreMenu = () => {
-    navigate('/')
-    window.setTimeout(() => {
-      document.getElementById('featured-products')?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      })
-    }, 120)
+    navigate('/shop')
   }
 
   return (

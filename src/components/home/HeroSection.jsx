@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, Award, Clock, Sparkles } from 'lucide-react'
 import heroSpread from '../../assets/hero-spread.jpg'
@@ -60,14 +61,13 @@ export default function HeroSection() {
             transition={{ duration: 0.55, delay: 0.24 }}
             className="mt-8 flex flex-wrap items-center gap-3.5"
           >
-            <button
-              type="button"
-              onClick={() => scrollTo('featured-products')}
+            <Link
+              to="/shop"
               className="group inline-flex items-center gap-2 rounded-full bg-chocolate px-7 py-3.5 text-sm font-semibold text-cream shadow-md transition hover:bg-chocolate-dark hover:shadow-lg active:scale-95"
             >
               <span>Shop Now</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </button>
+            </Link>
 
             <button
               type="button"

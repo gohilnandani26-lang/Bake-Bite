@@ -13,6 +13,7 @@ import prodPretzelRolls from '../assets/prod-pretzel-rolls.jpg'
 import prodMacarons from '../assets/prod-macarons.jpg'
 import prodSpiceMuffin from '../assets/prod-spice-muffin.jpg'
 import promoCake from '../assets/promo-cake.jpg'
+import aboutCraft from '../assets/about-craft.jpg'
 
 export const PRODUCTS = [
   {
@@ -284,6 +285,24 @@ export const PRODUCTS = [
     description:
       'Soft domed bakery muffin infused with Ceylon cinnamon, cocoa, brown sugar crumble, and a light dusting of icing sugar.',
     ingredients: ['Ceylon Cinnamon', 'Organic Cocoa', 'Brown Sugar', 'Fresh Milk'],
+  },
+  {
+    id: 'berry-glazed-mini-bundts',
+    name: 'Berry Glazed Mini Bundt Cakes',
+    category: 'Cakes',
+    price: 380,
+    originalPrice: 440,
+    weight: 'Pack of 3',
+    rating: 4.9,
+    reviews: 94,
+    image: aboutCraft,
+    badge: 'Seasonal',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Tender vanilla-almond mini bundt cakes dressed in blush raspberry sugar glaze and crushed freeze-dried berries for effortless gifting.',
+    ingredients: ['Vanilla Bean Sponge', 'Raspberry Glaze', 'Almond Flour', 'Cultured Butter'],
   },
 ]
 
