@@ -4,10 +4,6 @@ import { ArrowRight, Award, Clock, Sparkles } from 'lucide-react'
 import heroSpread from '../../assets/hero-spread.jpg'
 
 export default function HeroSection() {
-  const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
   return (
     <section className="relative overflow-hidden bg-cream">
       {/* Subtle warm radial atmosphere */}
@@ -69,13 +65,12 @@ export default function HeroSection() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
 
-            <button
-              type="button"
-              onClick={() => scrollTo('categories')}
+            <Link
+              to="/categories"
               className="inline-flex items-center gap-2 rounded-full border border-chocolate/25 bg-pure/85 px-7 py-3.5 text-sm font-semibold text-chocolate transition hover:border-caramel hover:bg-cream-deep/60 active:scale-95"
             >
               <span>Explore Categories</span>
-            </button>
+            </Link>
           </motion.div>
 
           {/* Trust Stats Row */}
