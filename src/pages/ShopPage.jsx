@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react'
 import { PRODUCTS } from '../data/products'
+import { matchesProductSearch } from '../utils/search'
 import ProductCard from '../components/products/ProductCard'
 import ShopHero from '../components/shop/ShopHero'
 import ShopPromoStrip from '../components/shop/ShopPromoStrip'
@@ -71,8 +72,6 @@ export default function ShopPage() {
   }
 
   const filteredProducts = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase()
-
     const list = PRODUCTS.filter((product) => {
       if (selectedCategory !== 'All' && product.category !== selectedCategory) {
         return false
@@ -86,10 +85,7 @@ export default function ShopPage() {
       if (bestSellersOnly && !product.bestSeller) return false
       if (onSaleOnly && !product.originalPrice) return false
 
-      if (query) {
-        const hay = `${product.name} ${product.category} ${product.description}`.toLowerCase()
-        if (!hay.includes(query)) return false
-      }
+      if (!matchesProductSearch(product, searchQuery)) return false
       return true
     })
 

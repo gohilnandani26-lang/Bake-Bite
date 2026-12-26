@@ -23,9 +23,11 @@ const TOPICS = [
   'Shop Pickup Timing',
 ]
 
+const BUSINESS_WHATSAPP_NUMBER = '919825041209'
+
 const INITIAL_FORM = {
   name: '',
-  email: '',
+  whatsapp: '',
   phone: '',
   topic: TOPICS[0],
   message: '',
@@ -35,6 +37,7 @@ export default function ContactFormSection() {
   const [form, setForm] = useState(INITIAL_FORM)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [whatsappUrl, setWhatsappUrl] = useState('')
   const { showToast } = useStore()
 
   const handleChange = (event) => {
@@ -50,8 +53,9 @@ export default function ContactFormSection() {
     if (!form.name.trim() || form.name.trim().length < 2) {
       nextErrors.name = 'Please enter your full name.'
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.'
+    const whatsappDigits = form.whatsapp.replace(/\D/g, '')
+    if (!/^[0-9+\-\s()]+$/.test(form.whatsapp.trim()) || whatsappDigits.length < 10 || whatsappDigits.length > 15) {
+      nextErrors.whatsapp = 'Please enter a valid WhatsApp mobile number (10–15 digits).'
     }
     if (form.phone.trim() && !/^[0-9+\-\s()]{8,15}$/.test(form.phone.trim())) {
       nextErrors.phone = 'Please enter a valid phone number.'
@@ -69,13 +73,28 @@ export default function ContactFormSection() {
       setErrors(nextErrors)
       return
     }
+
+    const lines = [
+      'Hello Bake & Bite! I have an inquiry:',
+      '',
+      `Name: ${form.name.trim()}`,
+      `WhatsApp Number: ${form.whatsapp.trim()}`,
+      ...(form.phone.trim() ? [`Phone Number: ${form.phone.trim()}`] : []),
+      `Inquiry Topic: ${form.topic}`,
+      `Message: ${form.message.trim()}`,
+    ]
+    const url = `https://wa.me/${BUSINESS_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`
+
     setErrors({})
+    setWhatsappUrl(url)
     setSubmitted(true)
-    showToast('Thank you! Our bakery team received your message.')
+    window.open(url, '_blank', 'noopener,noreferrer')
+    showToast('Opening WhatsApp chat with Bake & Bite!')
   }
 
   const handleSendAnother = () => {
     setForm(INITIAL_FORM)
+    setWhatsappUrl('')
     setSubmitted(false)
   }
 
@@ -97,7 +116,7 @@ export default function ContactFormSection() {
             Ask Us Anything Sweet
           </h2>
           <p className="mt-2 text-sm text-chocolate-muted">
-            Fill out the form below and we will get back to you by email or phone shortly.
+            Fill out the form below to start a WhatsApp chat with our bakery team right away.
           </p>
 
           {submitted ? (
@@ -106,21 +125,31 @@ export default function ContactFormSection() {
                 <CheckCircle2 className="h-7 w-7" />
               </span>
               <h3 className="mt-4 font-display text-2xl font-bold text-chocolate">
-                Message Received!
+                WhatsApp Chat Ready!
               </h3>
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-chocolate-muted">
-                Thank you, <strong className="text-chocolate">{form.name}</strong>. Our
-                team has received your inquiry regarding{' '}
-                <strong className="text-chocolate">{form.topic}</strong> and will reply to{' '}
-                <strong className="text-chocolate">{form.email}</strong> within 2–4 hours.
+                Thank you, <strong className="text-chocolate">{form.name}</strong>. We have
+                prepared your inquiry regarding{' '}
+                <strong className="text-chocolate">{form.topic}</strong> with your WhatsApp
+                number <strong className="text-chocolate">{form.whatsapp}</strong>.
               </p>
-              <button
-                type="button"
-                onClick={handleSendAnother}
-                className="mt-6 rounded-full bg-chocolate px-6 py-2.5 text-sm font-semibold text-cream transition hover:bg-chocolate-dark"
-              >
-                Send Another Message
-              </button>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-chocolate px-6 py-2.5 text-sm font-semibold text-cream transition hover:bg-chocolate-dark"
+                >
+                  Open WhatsApp Chat
+                </a>
+                <button
+                  type="button"
+                  onClick={handleSendAnother}
+                  className="rounded-full border border-chocolate/20 bg-pure px-6 py-2.5 text-sm font-semibold text-chocolate transition hover:border-caramel"
+                >
+                  Send Another Message
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
@@ -150,24 +179,24 @@ export default function ContactFormSection() {
 
                 <div>
                   <label
-                    htmlFor="contact-email"
+                    htmlFor="contact-whatsapp"
                     className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-chocolate"
                   >
-                    Email Address *
+                    WhatsApp Number *
                   </label>
                   <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    value={form.email}
+                    id="contact-whatsapp"
+                    name="whatsapp"
+                    type="tel"
+                    value={form.whatsapp}
                     onChange={handleChange}
-                    placeholder="you@example.com"
+                    placeholder="+91 98XXX XXXXX"
                     className={`w-full rounded-2xl border bg-cream-soft/60 px-4 py-3 text-sm text-chocolate placeholder:text-chocolate-muted/65 focus:border-caramel focus:bg-pure focus:outline-none ${
-                      errors.email ? 'border-red-400' : 'border-chocolate/15'
+                      errors.whatsapp ? 'border-red-400' : 'border-chocolate/15'
                     }`}
                   />
-                  {errors.email && (
-                    <p className="mt-1 text-xs font-medium text-red-700">{errors.email}</p>
+                  {errors.whatsapp && (
+                    <p className="mt-1 text-xs font-medium text-red-700">{errors.whatsapp}</p>
                   )}
                 </div>
               </div>

@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { CATEGORIES } from '../../data/categories'
@@ -22,7 +21,7 @@ const CATEGORY_DESCRIPTIONS = {
     'Flaky honey-pistachio puff bites, spiced muffins, crisp pretzels, patties, khari, and tea-time toast.',
 }
 
-export default function CategoryGrid() {
+export default function CategoryGrid({ activeCategory, onBrowseCategory }) {
   const getMeta = (categoryName) => {
     const items = PRODUCTS.filter((p) => p.category === categoryName)
     const minPrice = items.length ? Math.min(...items.map((p) => p.price)) : 0
@@ -91,13 +90,18 @@ export default function CategoryGrid() {
                       </p>
                     </div>
 
-                    <Link
-                      to={`/shop?category=${encodeURIComponent(category.name)}`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-chocolate px-5 py-2.5 text-xs font-semibold text-cream shadow-xs transition hover:bg-caramel-dark active:scale-95"
+                    <button
+                      type="button"
+                      onClick={() => onBrowseCategory(category.name)}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold shadow-xs transition active:scale-95 ${
+                        activeCategory === category.name
+                          ? 'bg-caramel-dark text-cream'
+                          : 'bg-chocolate text-cream hover:bg-caramel-dark'
+                      }`}
                     >
                       <span>Browse</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
+                    </button>
                   </div>
                 </div>
               </motion.article>

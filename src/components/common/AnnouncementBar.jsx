@@ -28,7 +28,7 @@ export default function AnnouncementBar() {
 
   if (!visible) return null
 
-  const CurrentIcon = MESSAGES[activeIndex].icon
+  // const CurrentIcon = MESSAGES[activeIndex].icon
 
   return (
     <div className="relative bg-chocolate-dark text-cream">
@@ -42,7 +42,7 @@ export default function AnnouncementBar() {
             transition={{ duration: 0.25 }}
             className="flex items-center justify-center gap-2"
           >
-            <CurrentIcon className="h-3.5 w-3.5 shrink-0 text-pink-soft" />
+           
             <span>{MESSAGES[activeIndex].text}</span>
           </motion.div>
         </AnimatePresence>

@@ -5,23 +5,38 @@ import CategoryShowcaseSection from '../components/categories/CategoryShowcaseSe
 import OccasionBanner from '../components/categories/OccasionBanner'
 
 export default function CategoriesPage() {
-  const [activePreview, setActivePreview] = useState('Cakes')
+  const [activePreview, setActivePreview] = useState(null)
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
+  const handleSelectCategory = (categoryName) => {
+    setActivePreview(categoryName)
+    window.setTimeout(() => {
+      document.getElementById('category-spotlight')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    }, 60)
+  }
+
   return (
     <main>
       <CategoriesHero
         activePreview={activePreview}
-        onSelectPreview={setActivePreview}
+        onSelectPreview={handleSelectCategory}
       />
-      <CategoryGrid />
-      <CategoryShowcaseSection
+      <CategoryGrid
         activeCategory={activePreview}
-        onSelectCategory={setActivePreview}
+        onBrowseCategory={handleSelectCategory}
       />
+      {activePreview && (
+        <CategoryShowcaseSection
+          activeCategory={activePreview}
+          onSelectCategory={setActivePreview}
+        />
+      )}
       <OccasionBanner />
     </main>
   )

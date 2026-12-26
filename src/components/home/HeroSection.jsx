@@ -25,7 +25,7 @@ export default function HeroSection() {
             transition={{ duration: 0.45 }}
             className="inline-flex items-center gap-2 rounded-full border border-caramel/30 bg-pure/80 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-chocolate shadow-xs backdrop-blur-xs"
           >
-            <Sparkles className="h-3.5 w-3.5 text-caramel-dark" />
+         
             <span>Baked fresh every morning since 2018</span>
           </motion.div>
 

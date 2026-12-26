@@ -101,8 +101,8 @@ function StarRow({ rating, size = 'sm' }) {
         <Star
           key={star}
           className={`${iconClass} ${star <= rating
-            ? 'fill-amber-400 text-amber-400'
-            : 'fill-chocolate/10 text-chocolate/15'
+              ? 'fill-amber-400 text-amber-400'
+              : 'fill-chocolate/10 text-chocolate/15'
             }`}
         />
       ))}
@@ -328,8 +328,8 @@ export default function CustomerReviews() {
                       >
                         <Star
                           className={`h-5 w-5 ${num <= form.rating
-                            ? 'fill-amber-400 text-amber-400'
-                            : 'fill-chocolate/10 text-chocolate/20'
+                              ? 'fill-amber-400 text-amber-400'
+                              : 'fill-chocolate/10 text-chocolate/20'
                             }`}
                         />
                       </button>

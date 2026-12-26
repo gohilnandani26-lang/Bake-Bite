@@ -17,20 +17,15 @@ import { PRODUCTS } from '../../data/products'
 import { FREE_DELIVERY_THRESHOLD } from '../../context/storeContextInstance'
 import { useStore } from '../../hooks/useStore'
 import { formatINR } from '../../utils/currency'
+import { matchesProductSearch } from '../../utils/search'
 
 function SearchOverlay() {
   const { isSearchOpen, setIsSearchOpen, addToCart, setQuickViewProduct } = useStore()
   const [query, setQuery] = useState('')
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return PRODUCTS.slice(0, 6)
-    return PRODUCTS.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q)
-    )
+    if (!query.trim()) return PRODUCTS.slice(0, 6)
+    return PRODUCTS.filter((p) => matchesProductSearch(p, query))
   }, [query])
 
   return (

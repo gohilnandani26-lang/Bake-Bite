@@ -7,10 +7,6 @@ import { PRODUCTS } from '../../data/products'
 export default function CategoriesHero({ activePreview, onSelectPreview }) {
   const handlePillClick = (name) => {
     onSelectPreview(name)
-    document.getElementById('category-spotlight')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-    })
   }
 
   return (
