@@ -332,15 +332,7 @@ export default function ContactFormSection() {
                   <h3 className="font-display text-xl font-bold text-chocolate">
                     Inside Our Bakery Counter
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-chocolate-muted">
-                    Handcrafted celebration cakes, warm sourdough, flaky pastries, and
-                    festive gift boxes prepared fresh at 24 Blossom Lane, CG Road,
-                    Ahmedabad.
-                  </p>
                 </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream text-caramel-dark">
-                  <MapPin className="h-5 w-5" />
-                </span>
               </div>
 
               <Link
