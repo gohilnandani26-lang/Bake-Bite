@@ -1,44 +1,46 @@
 /**
- * Match a product against a free-text query supporting:
- * - Product name, category, and description
- * - Exact or partial numeric price (including originalPrice when discounted)
- * - Indian Rupee symbol ("₹", "₹849", "₹ 24", "1,149", "rs 220", "inr 145")
+ * Parse a query if it represents a price budget (e.g. "200", "₹200", "₹ 200", "rs 200", "inr 1,149").
+ * Returns the numeric max price, or null if the query is not a price query.
  */
-export function matchesProductSearch(product, rawQuery) {
-  const normalized = rawQuery.trim().toLowerCase()
-  if (!normalized) return true
+function parsePriceQuery(rawQuery) {
+  const cleaned = rawQuery
+    .trim()
+    .toLowerCase()
+    .replace(/^(?:₹|\brs\.?|\binr\b)\s*/, '')
+    .replace(/,/g, '')
 
-  const textHaystack = `${product.name} ${product.category} ${product.description}`.toLowerCase()
-  const priceStrings = [String(product.price)]
-  if (product.originalPrice != null) {
-    priceStrings.push(String(product.originalPrice))
+  if (/^\d+(?:\.\d+)?$/.test(cleaned)) {
+    return Number(cleaned)
+  }
+  return null
+}
+
+/**
+ * Filter products strictly by:
+ * 1) Product Name (case-insensitive partial match — NO category, NO description)
+ * 2) Price (numeric or ₹ price query returns all products priced at or below that amount)
+ */
+export function searchProducts(products, rawQuery) {
+  const normalized = rawQuery.trim().toLowerCase()
+  if (!normalized) return products
+
+  // Standalone currency symbol matches all products with a valid price
+  if (normalized === '₹' || normalized === 'rs' || normalized === 'rs.' || normalized === 'inr') {
+    return products.filter((p) => typeof p.price === 'number' && !Number.isNaN(p.price))
   }
 
-  // Handle full phrase match first (for multi-word product names)
-  if (textHaystack.includes(normalized)) return true
+  // Pure price query (e.g. "200" or "₹200"): show products priced <= that amount
+  const maxPrice = parsePriceQuery(normalized)
+  if (maxPrice !== null) {
+    return products
+      .filter((product) => product.price <= maxPrice)
+      .sort((a, b) => b.price - a.price)
+  }
 
-  // Split into tokens while normalizing currency prefixes (e.g. "₹ 849" -> "₹849", "rs 220" -> "₹220")
-  const tokens = normalized
-    .replace(/(?:₹|\brs\.?(?=\s|\d|$)|\binr\b)\s*/g, '₹')
-    .split(/\s+/)
-    .filter(Boolean)
+  // Otherwise: case-insensitive partial match on Product Name ONLY
+  return products.filter((product) => product.name.toLowerCase().includes(normalized))
+}
 
-  if (tokens.length === 0) return true
-
-  return tokens.every((token) => {
-    // Pure currency symbol matches any product with a valid price
-    if (token === '₹') {
-      return typeof product.price === 'number' && !Number.isNaN(product.price)
-    }
-
-    // Price token: starts with "₹" or consists of digits/commas
-    if (token.startsWith('₹') || /^[\d,]+$/.test(token)) {
-      const cleanedDigits = token.replace(/[₹,]/g, '')
-      if (!cleanedDigits) return true
-      return priceStrings.some((p) => p.includes(cleanedDigits))
-    }
-
-    // Standard text token
-    return textHaystack.includes(token)
-  })
+export function matchesProductSearch(product, rawQuery) {
+  return searchProducts([product], rawQuery).length > 0
 }

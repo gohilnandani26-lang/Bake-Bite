@@ -14,6 +14,16 @@ import prodMacarons from '../assets/prod-macarons.jpg'
 import prodSpiceMuffin from '../assets/prod-spice-muffin.jpg'
 import promoCake from '../assets/promo-cake.jpg'
 import aboutCraft from '../assets/about-craft.jpg'
+import cakeBerryDrip from '../assets/cake.png'
+import biskitCookies from '../assets/biskit.jpg'
+import newCinnamonRoll from '../assets/new-cinnamon-roll.jpg'
+import newTart from '../assets/new-tart.jpg'
+import newGarlicBread from '../assets/new-garlic-bread.jpg'
+import newBaguette from '../assets/new-baguette.jpg'
+import newBrownie from '../assets/new-brownie.jpg'
+import newDonutChoco from '../assets/new-donut-choco.jpg'
+import newDonutGlazed from '../assets/new-donut-glazed.jpg'
+import newMargherita from '../assets/new-margherita.jpg'
 
 export const PRODUCTS = [
   {
@@ -303,6 +313,186 @@ export const PRODUCTS = [
     description:
       'Tender vanilla-almond mini bundt cakes dressed in blush raspberry sugar glaze and crushed freeze-dried berries for effortless gifting.',
     ingredients: ['Vanilla Bean Sponge', 'Raspberry Glaze', 'Almond Flour', 'Cultured Butter'],
+  },
+  {
+    id: 'chocolate-ganache-berry-drip-cake',
+    name: 'Choco Ganache Berry Drip Cake',
+    category: 'Cakes',
+    price: 1199,
+    originalPrice: 1399,
+    weight: '1 kg',
+    rating: 4.9,
+    reviews: 158,
+    image: cakeBerryDrip,
+    badge: 'Celebration',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Velvety vanilla cream cake finished with silky dark chocolate ganache drip, piped cocoa rosettes, fresh strawberries, and blueberries.',
+    ingredients: ['Belgian Dark Chocolate', 'Fresh Cream', 'Strawberries & Blueberries', 'Vanilla Sponge'],
+  },
+  {
+    id: 'classic-glazed-cinnamon-roll',
+    name: 'Classic Glazed Cinnamon Roll',
+    category: 'Pastries',
+    price: 155,
+    originalPrice: null,
+    weight: 'Single (130 g)',
+    rating: 4.8,
+    reviews: 109,
+    image: newCinnamonRoll,
+    badge: 'Warm Bake',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Pillow-soft brioche spiral swirled with Ceylon cinnamon and brown sugar, crowned with tangy cream cheese vanilla icing.',
+    ingredients: ['Ceylon Cinnamon', 'Cream Cheese Icing', 'Cultured Butter', 'Muscovado Sugar'],
+  },
+  {
+    id: 'fresh-berry-mascarpone-tarts',
+    name: 'Fresh Berry Mascarpone Tarts',
+    category: 'Pastries',
+    price: 290,
+    originalPrice: 330,
+    weight: 'Pack of 2',
+    rating: 4.9,
+    reviews: 76,
+    image: newTart,
+    badge: 'Chef’s Pick',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Crisp fluted butter shortcrust shells filled with whipped vanilla mascarpone cream and piled high with strawberries, raspberries, and blueberries.',
+    ingredients: ['Butter Shortcrust', 'Mascarpone Cream', 'Fresh Mixed Berries', 'Vanilla Bean'],
+  },
+  {
+    id: 'roasted-garlic-herb-bread',
+    name: 'Roasted Garlic Herb Bread',
+    category: 'Bread',
+    price: 135,
+    originalPrice: null,
+    weight: 'Pack of 4 Slices',
+    rating: 4.7,
+    reviews: 121,
+    image: newGarlicBread,
+    badge: 'Fresh Daily',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Golden toasted bakery slices brushed generously with roasted garlic butter, flaky sea salt, and fresh chopped parsley.',
+    ingredients: ['Artisan Bread', 'Roasted Garlic', 'Salted Butter', 'Fresh Parsley'],
+  },
+  {
+    id: 'crisp-olive-oil-baguette-toast',
+    name: 'Crisp Olive Oil Baguette Toast',
+    category: 'Bread',
+    price: 160,
+    originalPrice: null,
+    weight: 'Pack of 6',
+    rating: 4.8,
+    reviews: 64,
+    image: newBaguette,
+    badge: 'Tea-Time',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Crunchy sliced French baguette rounds lightly toasted with extra-virgin olive oil and dried oregano — ideal for soups, dips, and chai.',
+    ingredients: ['French Baguette Flour', 'Extra-Virgin Olive Oil', 'Dried Oregano', 'Sea Salt'],
+  },
+  {
+    id: 'rainbow-gem-choco-cookies',
+    name: 'Rainbow Gem Choco Cookies',
+    category: 'Cookies',
+    price: 199,
+    originalPrice: 230,
+    weight: 'Pack of 6',
+    rating: 4.8,
+    reviews: 143,
+    image: biskitCookies,
+    badge: 'Kids’ Favourite',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Chewy golden-brown butter cookies studded with rich milk chocolate chips and colourful crunchy candy gems for instant smiles.',
+    ingredients: ['Cultured Butter', 'Candy Chocolate Gems', 'Milk Choco Chips', 'Brown Sugar'],
+  },
+  {
+    id: 'dark-chocolate-walnut-brownie',
+    name: 'Dark Chocolate Walnut Brownie',
+    category: 'Bakery Snacks',
+    price: 165,
+    originalPrice: 195,
+    weight: 'Box of 2',
+    rating: 4.9,
+    reviews: 187,
+    image: newBrownie,
+    badge: 'Fudgy Classic',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Ultra-fudgy 60% dark cocoa brownie baked with toasted Kashmiri walnut halves and a delicate crackle top.',
+    ingredients: ['Dark Chocolate', 'Kashmiri Walnuts', 'Dutch Cocoa', 'Cultured Butter'],
+  },
+  {
+    id: 'dark-choco-sprinkle-donut',
+    name: 'Dark Choco Sprinkle Donut',
+    category: 'Donuts',
+    price: 115,
+    originalPrice: null,
+    weight: 'Single (90 g)',
+    rating: 4.7,
+    reviews: 91,
+    image: newDonutChoco,
+    badge: 'Popular',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Airy golden brioche donut generously dipped in rich dark chocolate ganache and topped with crunchy cocoa vermicelli sprinkles.',
+    ingredients: ['Brioche Dough', 'Dark Choco Ganache', 'Cocoa Sprinkles', 'Fresh Milk'],
+  },
+  {
+    id: 'vanilla-honey-glazed-donuts',
+    name: 'Vanilla Honey Glazed Donuts',
+    category: 'Donuts',
+    price: 260,
+    originalPrice: 299,
+    weight: 'Box of 4',
+    rating: 4.8,
+    reviews: 102,
+    image: newDonutGlazed,
+    badge: 'New',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Light, melt-in-mouth yeast-raised donut rings coated in a delicate translucent vanilla bean and wildflower honey glaze.',
+    ingredients: ['Brioche Dough', 'Vanilla Bean Glaze', 'Wildflower Honey', 'Cultured Butter'],
+  },
+  {
+    id: 'classic-basil-margherita-pizza',
+    name: 'Classic Basil Margherita Pizza',
+    category: 'Pizza & Sandwiches',
+    price: 299,
+    originalPrice: 349,
+    weight: '9 Inch',
+    rating: 4.8,
+    reviews: 134,
+    image: newMargherita,
+    badge: 'Hot & Fresh',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Stone-baked artisan crust layered with bright tomato sauce, creamy fresh mozzarella medallions, extra-virgin olive oil, and sweet basil leaves.',
+    ingredients: ['Sourdough Crust', 'Fresh Mozzarella', 'Herb Tomato Sauce', 'Sweet Basil'],
   },
 ]
 

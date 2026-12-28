@@ -27,10 +27,9 @@ const SORT_OPTIONS = [
 
 export default function ShopPage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const initialCategory = searchParams.get('category') || 'All'
+  const searchQuery = searchParams.get('q') || ''
+  const selectedCategory = searchParams.get('category') || 'All'
 
-  const [searchQuery, setSearchQuery] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory)
   const [priceRange, setPriceRange] = useState('all')
   const [egglessOnly, setEgglessOnly] = useState(false)
   const [bestSellersOnly, setBestSellersOnly] = useState(false)
@@ -44,13 +43,23 @@ export default function ShopPage() {
   }, [])
 
   const handleCategoryChange = (category) => {
-    setSelectedCategory(category)
+    const next = new URLSearchParams(searchParams)
     if (category === 'All') {
-      searchParams.delete('category')
-      setSearchParams(searchParams, { replace: true })
+      next.delete('category')
     } else {
-      setSearchParams({ category }, { replace: true })
+      next.set('category', category)
     }
+    setSearchParams(next, { replace: true })
+  }
+
+  const handleSearchChange = (value) => {
+    const next = new URLSearchParams(searchParams)
+    if (value) {
+      next.set('q', value)
+    } else {
+      next.delete('q')
+    }
+    setSearchParams(next, { replace: true })
   }
 
   const hasActiveFilters =
@@ -62,13 +71,12 @@ export default function ShopPage() {
     onSaleOnly
 
   const resetFilters = () => {
-    setSearchQuery('')
     setPriceRange('all')
     setEgglessOnly(false)
     setBestSellersOnly(false)
     setOnSaleOnly(false)
     setSortBy('featured')
-    handleCategoryChange('All')
+    setSearchParams({}, { replace: true })
   }
 
   const filteredProducts = useMemo(() => {
@@ -160,7 +168,7 @@ export default function ShopPage() {
     <main className="bg-cream-soft">
       <ShopHero
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={handleSearchChange}
         totalProducts={PRODUCTS.length}
       />
       <ShopPromoStrip />
