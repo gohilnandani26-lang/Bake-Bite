@@ -1,10 +1,14 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, CakeSlice, Coffee, Sun } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import prodChocolateCake from '../../assets/prod-chocolate-cake.jpg'
+import prodSnacksFlaky from '../../assets/prod-snacks-flaky.jpg'
+import prodCroissant from '../../assets/prod-croissant.jpg'
 
 const OCCASIONS = [
   {
-    icon: CakeSlice,
+    image: prodChocolateCake,
+    alt: 'Rich chocolate drip birthday cake with piped rosettes',
     title: 'Birthday & Celebrations',
     description:
       'Belgian chocolate truffle cakes, berry cream sponges, and blush gift boxes ready to steal the table.',
@@ -12,7 +16,8 @@ const OCCASIONS = [
     to: '/shop?category=Cakes',
   },
   {
-    icon: Coffee,
+    image: prodSnacksFlaky,
+    alt: 'Golden flaky pistachio puff bites for tea time',
     title: 'Evening Chai & Snacks',
     description:
       'Flaky pistachio puffs, crisp butter pretzels, spiced muffins, khari, and rusks baked for tea time.',
@@ -20,7 +25,8 @@ const OCCASIONS = [
     to: '/shop?category=Bakery%20Snacks',
   },
   {
-    icon: Sun,
+    image: prodCroissant,
+    alt: 'Freshly baked flaky French butter croissants with honey',
     title: 'Weekend Morning Brunch',
     description:
       'Warm country sourdough loaves, seeded multigrain bread, and golden 27-layer French butter croissants.',
@@ -48,18 +54,23 @@ export default function OccasionBanner() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {OCCASIONS.map(({ icon: Icon, title, description, cta, to }, idx) => (
+            {OCCASIONS.map(({ image, alt, title, description, cta, to }, idx) => (
               <motion.div
                 key={title}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="flex flex-col rounded-3xl border border-chocolate/8 bg-pure p-6 shadow-[var(--shadow-soft)]"
+                className="group flex flex-col rounded-3xl border border-chocolate/8 bg-pure p-6 shadow-[var(--shadow-soft)]"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cream text-caramel-dark">
-                  <Icon className="h-5 w-5" strokeWidth={1.9} />
-                </span>
+                <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-cream-deep/60">
+                  <img
+                    src={image}
+                    alt={alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </div>
                 <h3 className="mt-4 font-display text-xl font-bold text-chocolate">
                   {title}
                 </h3>

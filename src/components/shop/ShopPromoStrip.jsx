@@ -4,7 +4,7 @@ import { useStore } from '../../hooks/useStore'
 import { FREE_DELIVERY_THRESHOLD } from '../../context/storeContextInstance'
 import { formatINR } from '../../utils/currency'
 
-const PROMO_CODE = 'BAKE20'
+// const PROMO_CODE = 'BAKE20'
 
 export default function ShopPromoStrip() {
   const [copied, setCopied] = useState(false)
@@ -36,7 +36,7 @@ export default function ShopPromoStrip() {
             </span>
           </span>
         </div>
-
+{/* 
         <button
           type="button"
           onClick={handleCopy}
@@ -48,7 +48,7 @@ export default function ShopPromoStrip() {
           ) : (
             <Copy className="h-3.5 w-3.5 text-caramel-dark" />
           )}
-        </button>
+        </button> */}
       </div>
     </div>
   )

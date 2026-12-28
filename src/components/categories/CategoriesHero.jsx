@@ -40,7 +40,7 @@ export default function CategoriesHero({ activePreview, onSelectPreview }) {
             transition={{ duration: 0.4 }}
             className="inline-flex items-center gap-2 rounded-full border border-caramel/30 bg-pure/85 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-chocolate shadow-xs"
           >
-            <Layers className="h-3.5 w-3.5 text-caramel-dark" />
+            
             <span>
               {CATEGORIES.length} Bakery Collections · {PRODUCTS.length} Signature Items
             </span>

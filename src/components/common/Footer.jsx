@@ -105,19 +105,7 @@ export default function Footer() {
               Small-batch artisan bakery crafting celebration cakes, sourdough loaves,
               flaky croissants, cookies, and savoury tea-time bites every morning.
             </p>
-            <div className="mt-5 flex items-center gap-3">
-              {SOCIALS.map(({ label, icon: Icon, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  onClick={(e) => e.preventDefault()}
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-cream/10 text-cream transition hover:bg-caramel hover:text-pure"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
+
           </div>
 
           {/* Quick Links */}
@@ -162,12 +150,12 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-cream/80">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-pink-soft" />
-                <span>24 Blossom Lane, CG Road, Ahmedabad, Gujarat 380009</span>
+                <span>Blossom Lane1,</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-pink-soft" />
                 <a href="tel:+919825041209" className="transition hover:text-pink-soft">
-                  +91 98250 41209
+                  +91
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
@@ -176,7 +164,7 @@ export default function Footer() {
                   href="mailto:hello@bakeandbite.in"
                   className="transition hover:text-pink-soft"
                 >
-                  hello@bakeandbite.in
+                  Back&amp;Bitegmail.com
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
