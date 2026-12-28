@@ -33,8 +33,7 @@ export default function ContactHero() {
             transition={{ duration: 0.4 }}
             className="inline-flex items-center gap-2 rounded-full border border-caramel/30 bg-pure/85 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-chocolate shadow-xs"
           >
-            
-            <span>We&apos;d Love to Hear From You</span>
+              <span>We&apos;d Love to Hear From You</span>
           </motion.div>
 
           <motion.h1
