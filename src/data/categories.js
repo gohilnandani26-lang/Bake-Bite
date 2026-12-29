@@ -10,7 +10,7 @@ export const CATEGORIES = [
   {
     id: 'cakes',
     name: 'Cakes',
-    itemCount: 4,
+    itemCount: 6,
     tagline: 'Celebration & truffle cakes',
     image: prodChocolateCake,
   },

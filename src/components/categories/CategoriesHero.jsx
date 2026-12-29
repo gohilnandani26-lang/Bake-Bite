@@ -69,7 +69,7 @@ export default function CategoriesHero({ activePreview, onSelectPreview }) {
         </div>
 
         {/* Quick Jump Pills */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.18 }}
@@ -92,7 +92,7 @@ export default function CategoriesHero({ activePreview, onSelectPreview }) {
               </button>
             )
           })}
-        </motion.div>
+        </motion.div> */}
       </div>
     </section>
   )

@@ -24,6 +24,8 @@ import newBrownie from '../assets/new-brownie.jpg'
 import newDonutChoco from '../assets/new-donut-choco.jpg'
 import newDonutGlazed from '../assets/new-donut-glazed.jpg'
 import newMargherita from '../assets/new-margherita.jpg'
+import newChocoCake from '../assets/new-choco-cake.jpg'
+import newRedVelvetCake from '../assets/new-red-velvet-cake.jpg'
 
 export const PRODUCTS = [
   {
@@ -493,6 +495,42 @@ export const PRODUCTS = [
     description:
       'Stone-baked artisan crust layered with bright tomato sauce, creamy fresh mozzarella medallions, extra-virgin olive oil, and sweet basil leaves.',
     ingredients: ['Sourdough Crust', 'Fresh Mozzarella', 'Herb Tomato Sauce', 'Sweet Basil'],
+  },
+  {
+    id: 'classic-chocolate-cake',
+    name: 'Chocolate Cake',
+    category: 'Cakes',
+    price: 699,
+    originalPrice: 799,
+    weight: '500 g',
+    rating: 4.9,
+    reviews: 196,
+    image: newChocoCake,
+    badge: 'Popular',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Decadent layered Dutch cocoa sponge frosted in whipped chocolate buttercream, glossy dark ganache drip, and rich cocoa shavings.',
+    ingredients: ['Dutch Process Cocoa', 'Dark Chocolate Ganache', 'Fresh Cream', 'Cultured Butter'],
+  },
+  {
+    id: 'red-velvet-cake',
+    name: 'Red Velvet Cake',
+    category: 'Cakes',
+    price: 799,
+    originalPrice: 929,
+    weight: '500 g',
+    rating: 4.9,
+    reviews: 164,
+    image: newRedVelvetCake,
+    badge: 'Signature',
+    featured: false,
+    bestSeller: false,
+    isEggless: true,
+    description:
+      'Soft crimson cocoa-buttermilk sponge topped with velvety whipped cream cheese frosting, delicate red velvet crumbs, and berry compote.',
+    ingredients: ['Cream Cheese Frosting', 'Buttermilk Sponge', 'Madagascar Vanilla', 'Berry Compote'],
   },
 ]
 
