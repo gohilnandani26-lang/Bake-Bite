@@ -23,7 +23,7 @@ const TOPICS = [
   'Shop Pickup Timing',
 ]
 
-const BUSINESS_WHATSAPP_NUMBER = '919825041209'
+const BUSINESS_WHATSAPP_NUMBER = '918866962545'
 
 const INITIAL_FORM = {
   name: '',
