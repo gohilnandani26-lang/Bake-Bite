@@ -67,7 +67,7 @@ export default function HeroSection() {
 
             <Link
               to="/categories"
-              className="inline-flex items-center gap-2 rounded-full border border-chocolate/25 bg-pure/85 px-7 py-3.5 text-sm font-semibold text-chocolate transition hover:border-caramel hover:bg-cream-deep/60 active:scale-95"
+              className="inline-flex items-center gap-2 rounded-full border border-chocolate/25 bg-pure/85 px-3 py-3.5 text-sm font-semibold text-chocolate transition hover:border-caramel hover:bg-cream-deep/60 active:scale-95"
             >
               <span>Explore Categories</span>
             </Link>

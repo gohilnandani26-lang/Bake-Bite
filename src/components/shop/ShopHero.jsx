@@ -15,18 +15,6 @@ export default function ShopHero({ searchQuery, onSearchChange, totalProducts })
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-6 flex items-center gap-1.5 text-xs font-medium text-chocolate-muted sm:text-sm"
-        >
-          <Link to="/" className="transition hover:text-chocolate">
-            Home
-          </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-caramel" />
-          <span className="font-semibold text-chocolate">Shop</span>
-        </nav>
-
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <motion.div

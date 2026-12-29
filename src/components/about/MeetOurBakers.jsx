@@ -3,7 +3,7 @@ import { CakeSlice, ChefHat, Croissant } from 'lucide-react'
 
 const BAKERS = [
   {
-    name: 'Ananya Patel',
+    name: 'Ananya Mehta',
     initials: 'AP',
     role: 'Founder & Head Pastry Chef',
     icon: ChefHat,
@@ -12,7 +12,7 @@ const BAKERS = [
     accent: 'bg-pink-blush text-chocolate',
   },
   {
-    name: 'Rohan Mehta',
+    name: 'Ronak singh',
     initials: 'RM',
     role: 'Master Sourdough & Bread Baker',
     icon: Croissant,
@@ -21,7 +21,7 @@ const BAKERS = [
     accent: 'bg-cream-deep text-chocolate',
   },
   {
-    name: 'Kavita Deshmukh',
+    name: 'Meera bhardwaj',
     initials: 'KD',
     role: 'Celebration Cakes & Savoury Lead',
     icon: CakeSlice,

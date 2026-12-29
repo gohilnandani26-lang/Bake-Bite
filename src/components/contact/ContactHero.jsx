@@ -15,17 +15,6 @@ export default function ContactHero() {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-6 flex items-center gap-1.5 text-xs font-medium text-chocolate-muted sm:text-sm"
-        >
-          <Link to="/" className="transition hover:text-chocolate">
-            Home
-          </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-caramel" />
-          <span className="font-semibold text-chocolate">Contact</span>
-        </nav>
-
         <div className="mx-auto max-w-3xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 12 }}

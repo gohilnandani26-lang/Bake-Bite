@@ -4,22 +4,11 @@ import { useStore } from '../../hooks/useStore'
 import { FREE_DELIVERY_THRESHOLD } from '../../context/storeContextInstance'
 import { formatINR } from '../../utils/currency'
 
-// const PROMO_CODE = 'BAKE20'
+
 
 export default function ShopPromoStrip() {
   const [copied, setCopied] = useState(false)
   const { showToast } = useStore()
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(PROMO_CODE)
-    } catch {
-      // Clipboard API fallback
-    }
-    setCopied(true)
-    showToast(`Promo code ${PROMO_CODE} copied!`)
-    window.setTimeout(() => setCopied(false), 2200)
-  }
 
   return (
     <div className="border-y border-chocolate/10 bg-pink-blush/65">
@@ -36,19 +25,6 @@ export default function ShopPromoStrip() {
             </span>
           </span>
         </div>
-{/* 
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full border border-dashed border-chocolate/40 bg-pure px-4 py-1.5 text-xs font-bold tracking-wider text-chocolate transition hover:border-caramel"
-        >
-          <span>USE {PROMO_CODE}</span>
-          {copied ? (
-            <Check className="h-3.5 w-3.5 text-emerald-600" />
-          ) : (
-            <Copy className="h-3.5 w-3.5 text-caramel-dark" />
-          )}
-        </button> */}
       </div>
     </div>
   )

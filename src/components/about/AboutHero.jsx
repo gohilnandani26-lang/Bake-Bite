@@ -18,18 +18,7 @@ export default function AboutHero() {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-8 flex items-center gap-1.5 text-xs font-medium text-chocolate-muted sm:text-sm"
-        >
-          <Link to="/" className="transition hover:text-chocolate">
-            Home
-          </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-caramel" />
-          <span className="font-semibold text-chocolate">About Us</span>
-        </nav>
-
+        
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Text Column */}
           <div className="lg:col-span-6">
@@ -40,7 +29,7 @@ export default function AboutHero() {
               className="inline-flex items-center gap-2 rounded-full border border-caramel/30 bg-pure/85 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-chocolate shadow-xs"
             >
               
-              <span>Our Craft &amp; Heritage · Est. 2018</span>
+              <span>Our Craft &amp; Heritage</span>
             </motion.div>
 
             <motion.h1
@@ -69,17 +58,17 @@ export default function AboutHero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.28 }}
-              className="mt-8 grid max-w-md grid-cols-2 gap-6 border-t border-chocolate/12 pt-6 sm:grid-cols-3"
+              className="mt-8 grid w-full max-w-md grid-cols-3 gap-6 border-t border-chocolate/12 pt-6 sm:grid-cols-3"
             >
               <div>
-                <p className="font-display text-2xl font-bold text-chocolate">2018</p>
-                <p className="text-xs font-medium text-chocolate-muted">Founded in Ahmedabad</p>
+                <p className="font-display text-2xl font-bold text-chocolate">2024</p>
+                <p className="text-xs font-medium text-chocolate-muted">Founded in Surat</p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-chocolate">25,000+</p>
+                <p className="font-display text-2xl font-bold text-chocolate">15,000+</p>
                 <p className="text-xs font-medium text-chocolate-muted">Happy orders served</p>
               </div>
-              <div className="col-span-2 sm:col-span-1">
+              <div>
                 <p className="font-display text-2xl font-bold text-chocolate">100%</p>
                 <p className="text-xs font-medium text-chocolate-muted">Vegetarian kitchen</p>
               </div>

@@ -21,18 +21,6 @@ export default function CategoriesHero({ activePreview, onSelectPreview }) {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-6 flex items-center gap-1.5 text-xs font-medium text-chocolate-muted sm:text-sm"
-        >
-          <Link to="/" className="transition hover:text-chocolate">
-            Home
-          </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-caramel" />
-          <span className="font-semibold text-chocolate">Categories</span>
-        </nav>
-
         <div className="mx-auto max-w-3xl text-center">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -40,7 +28,6 @@ export default function CategoriesHero({ activePreview, onSelectPreview }) {
             transition={{ duration: 0.4 }}
             className="inline-flex items-center gap-2 rounded-full border border-caramel/30 bg-pure/85 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-chocolate shadow-xs"
           >
-            
             <span>
               {CATEGORIES.length} Bakery Collections · {PRODUCTS.length} Signature Items
             </span>
@@ -67,32 +54,6 @@ export default function CategoriesHero({ activePreview, onSelectPreview }) {
             puffs — discover every shelf of Bake &amp; Bite.
           </motion.p>
         </div>
-
-        {/* Quick Jump Pills */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.18 }}
-          className="mt-9 flex flex-wrap items-center justify-center gap-2.5"
-        >
-          {CATEGORIES.map((category) => {
-            const active = activePreview === category.name
-            return (
-              <button
-                key={category.id}
-                type="button"
-                onClick={() => handlePillClick(category.name)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm ${
-                  active
-                    ? 'bg-chocolate text-cream shadow-sm'
-                    : 'border border-chocolate/15 bg-pure/90 text-chocolate hover:border-caramel hover:bg-cream-deep/60'
-                }`}
-              >
-                {category.name}
-              </button>
-            )
-          })}
-        </motion.div> */}
       </div>
     </section>
   )
