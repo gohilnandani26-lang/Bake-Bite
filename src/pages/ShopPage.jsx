@@ -201,11 +201,11 @@ export default function ShopPage() {
                   )}
                 </button>
 
-                <p className="text-xs font-medium text-chocolate-muted sm:text-sm">
+                {/* <p className="text-xs font-medium text-chocolate-muted sm:text-sm">
                   Showing{' '}
                   <span className="font-bold text-chocolate">{filteredProducts.length}</span>{' '}
                   of {PRODUCTS.length} bakes
-                </p>
+                </p> */}
               </div>
 
               <div className="flex items-center gap-2.5">
