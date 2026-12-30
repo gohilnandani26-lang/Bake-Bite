@@ -1,12 +1,9 @@
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, Award, Clock, Sparkles } from 'lucide-react'
 import heroSpread from '../../assets/hero-spread.jpg'
 
 export default function HeroSection() {
-  const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
   return (
     <section className="relative overflow-hidden bg-cream">
       {/* Subtle warm radial atmosphere */}
@@ -28,8 +25,8 @@ export default function HeroSection() {
             transition={{ duration: 0.45 }}
             className="inline-flex items-center gap-2 rounded-full border border-caramel/30 bg-pure/80 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-chocolate shadow-xs backdrop-blur-xs"
           >
-            <Sparkles className="h-3.5 w-3.5 text-caramel-dark" />
-            <span>Baked fresh every morning since 2018</span>
+         
+            <span>Baked fresh every morning</span>
           </motion.div>
 
           <motion.h1
@@ -60,22 +57,20 @@ export default function HeroSection() {
             transition={{ duration: 0.55, delay: 0.24 }}
             className="mt-8 flex flex-wrap items-center gap-3.5"
           >
-            <button
-              type="button"
-              onClick={() => scrollTo('featured-products')}
+            <Link
+              to="/shop"
               className="group inline-flex items-center gap-2 rounded-full bg-chocolate px-7 py-3.5 text-sm font-semibold text-cream shadow-md transition hover:bg-chocolate-dark hover:shadow-lg active:scale-95"
             >
               <span>Shop Now</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </button>
+            </Link>
 
-            <button
-              type="button"
-              onClick={() => scrollTo('categories')}
-              className="inline-flex items-center gap-2 rounded-full border border-chocolate/25 bg-pure/85 px-7 py-3.5 text-sm font-semibold text-chocolate transition hover:border-caramel hover:bg-cream-deep/60 active:scale-95"
+            <Link
+              to="/categories"
+              className="inline-flex items-center gap-2 rounded-full border border-chocolate/25 bg-pure/85 px-3 py-3.5 text-sm font-semibold text-chocolate transition hover:border-caramel hover:bg-cream-deep/60 active:scale-95"
             >
               <span>Explore Categories</span>
-            </button>
+            </Link>
           </motion.div>
 
           {/* Trust Stats Row */}

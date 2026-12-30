@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
@@ -6,137 +6,16 @@ import {
   Heart,
   Minus,
   Plus,
-  Search,
   ShoppingBag,
   Star,
   Trash2,
   Truck,
   X,
 } from 'lucide-react'
-import { PRODUCTS } from '../../data/products'
 import { FREE_DELIVERY_THRESHOLD } from '../../context/storeContextInstance'
 import { useStore } from '../../hooks/useStore'
 import { formatINR } from '../../utils/currency'
-
-function SearchOverlay() {
-  const { isSearchOpen, setIsSearchOpen, addToCart, setQuickViewProduct } = useStore()
-  const [query, setQuery] = useState('')
-
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return PRODUCTS.slice(0, 6)
-    return PRODUCTS.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q)
-    )
-  }, [query])
-
-  return (
-    <AnimatePresence>
-      {isSearchOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-chocolate-dark/45 p-4 pt-20 backdrop-blur-xs"
-          onClick={() => setIsSearchOpen(false)}
-        >
-          <motion.div
-            initial={{ opacity: 0, y: -16, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.22 }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl overflow-hidden rounded-3xl border border-chocolate/10 bg-cream-soft shadow-2xl"
-          >
-            <div className="flex items-center gap-3 border-b border-chocolate/10 px-5 py-4">
-              <Search className="h-5 w-5 shrink-0 text-caramel" />
-              <input
-                type="text"
-                autoFocus
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search cakes, croissants, sourdough, donuts, pizza..."
-                className="w-full bg-transparent text-base text-chocolate placeholder:text-chocolate-muted/70 focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setIsSearchOpen(false)}
-                aria-label="Close search"
-                className="rounded-full p-1.5 text-chocolate-muted transition hover:bg-cream-deep hover:text-chocolate"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="max-h-[60vh] overflow-y-auto p-4">
-              <p className="mb-3 px-2 text-xs font-semibold uppercase tracking-wider text-chocolate-muted">
-                {query.trim() ? `Showing ${results.length} matches` : 'Popular Fresh Bakes'}
-              </p>
-
-              {results.length === 0 ? (
-                <div className="py-10 text-center text-sm text-chocolate-muted">
-                  No bakery items found for &ldquo;{query}&rdquo;. Try searching &ldquo;cake&rdquo;, &ldquo;bread&rdquo;, or &ldquo;cookies&rdquo;.
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {results.map((product) => (
-                    <div
-                      key={product.id}
-                      className="flex items-center gap-3 rounded-2xl border border-chocolate/6 bg-pure p-2.5 transition hover:border-caramel/40"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsSearchOpen(false)
-                          setQuickViewProduct(product)
-                        }}
-                        className="h-16 w-16 shrink-0 overflow-hidden rounded-xl"
-                      >
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="h-full w-full object-cover"
-                        />
-                      </button>
-                      <div className="min-w-0 flex-1">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsSearchOpen(false)
-                            setQuickViewProduct(product)
-                          }}
-                          className="block truncate text-left text-sm font-semibold text-chocolate hover:text-caramel-dark"
-                        >
-                          {product.name}
-                        </button>
-                        <p className="text-xs text-chocolate-muted">{product.category}</p>
-                        <div className="mt-1 flex items-center justify-between">
-                          <span className="text-sm font-bold text-chocolate">
-                            {formatINR(product.price)}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => addToCart(product)}
-                            className="rounded-full bg-chocolate px-2.5 py-1 text-[11px] font-semibold text-cream transition hover:bg-caramel-dark"
-                          >
-                            + Add
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  )
-}
+import SearchOverlay from './SearchOverlay'
 
 function CartDrawer() {
   const {

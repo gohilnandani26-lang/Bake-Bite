@@ -5,7 +5,8 @@ import BestSellers from '../components/home/BestSellers'
 import SpecialOffers from '../components/home/SpecialOffers'
 import WhyChooseUs from '../components/home/WhyChooseUs'
 import AboutPreview from '../components/home/AboutPreview'
-import NewsletterSection from '../components/home/NewsletterSection'
+import CustomerReviews from '../components/home/CustomerReviews'
+
 
 export default function HomePage() {
   return (
@@ -17,7 +18,8 @@ export default function HomePage() {
       <SpecialOffers />
       <WhyChooseUs />
       <AboutPreview />
-      <NewsletterSection />
+      <CustomerReviews />
+
     </main>
   )
 }

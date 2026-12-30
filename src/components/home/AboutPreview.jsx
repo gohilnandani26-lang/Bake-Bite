@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, Check } from 'lucide-react'
-import aboutKneading from '../../assets/about-kneading.jpg'
+import cake from '../../assets/cake.png'
 
 const HIGHLIGHTS = [
   'Small-batch ovens running fresh from 5:30 AM daily',
@@ -23,7 +23,7 @@ export default function AboutPreview() {
         >
           <div className="overflow-hidden rounded-[2rem] border-4 border-pure bg-cream-deep shadow-[var(--shadow-card)]">
             <img
-              src={aboutKneading}
+              src={cake}
               alt="Baker hand-kneading fresh artisan bread dough on a flour-dusted board"
               loading="lazy"
               className="aspect-[4/3] w-full object-cover"

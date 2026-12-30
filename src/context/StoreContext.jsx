@@ -7,7 +7,7 @@ export function StoreProvider({ children }) {
   const [wishlist, setWishlist] = useLocalStorage('bake-bite-wishlist', [])
   const [activeCategory, setActiveCategory] = useState('All')
 
-  // Interactive drawer & modal states for the Home Page experience
+  // Interactive drawer & modal states
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [isCartOpen, setIsCartOpen] = useState(false)
   const [isWishlistOpen, setIsWishlistOpen] = useState(false)

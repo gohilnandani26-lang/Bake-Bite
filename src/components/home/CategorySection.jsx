@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { CATEGORIES } from '../../data/categories'
+import { PRODUCTS } from '../../data/products'
 import { useStore } from '../../hooks/useStore'
 
 export default function CategorySection() {
@@ -32,6 +33,7 @@ export default function CategorySection() {
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-7">
           {CATEGORIES.map((category, idx) => {
             const isSelected = activeCategory === category.name
+            const count = PRODUCTS.filter((p) => p.category === category.name).length
 
             return (
               <motion.button
@@ -60,7 +62,7 @@ export default function CategorySection() {
                   {category.name}
                 </h3>
                 <p className="mt-0.5 text-[11px] font-medium text-chocolate-muted">
-                  {category.itemCount} items
+                  {count} {count === 1 ? 'item' : 'items'}
                 </p>
               </motion.button>
             )

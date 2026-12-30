@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  Croissant,
   Heart,
   Menu,
   Search,
   ShoppingBag,
-  User,
   X,
 } from 'lucide-react'
 import { useStore } from '../../hooks/useStore'
@@ -15,14 +13,13 @@ import { useStore } from '../../hooks/useStore'
 const NAV_LINKS = [
   { label: 'Home', to: '/', sectionId: null },
   { label: 'About Us', to: '/about', sectionId: null },
-  { label: 'Shop', to: '/shop', sectionId: 'featured-products' },
-  { label: 'Categories', to: '/categories', sectionId: 'categories' },
+  { label: 'Shop', to: '/shop', sectionId: null },
+  { label: 'Categories', to: '/categories', sectionId: null },
   { label: 'Contact', to: '/contact', sectionId: null },
 ]
 
 export default function Navbar() {
   const location = useLocation()
-  const navigate = useNavigate()
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -71,9 +68,8 @@ export default function Navbar() {
           onClick={(e) => handleNavClick(e, NAV_LINKS[0])}
           className="group flex items-center gap-2.5 focus:outline-none"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full  shadow-sm transition-transform duration-300 group-hover:scale-105 ">
-            
-            <img src='logo.png' alt='logo' />
+          <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full shadow-sm transition-transform duration-300 group-hover:scale-105">
+            <img src="/logo.png" alt="Bake & Bite logo" className="h-full w-full object-contain" />
           </span>
           <div className="leading-none">
             <span className="block font-display text-xl font-bold tracking-tight text-chocolate sm:text-2xl">
@@ -167,16 +163,6 @@ export default function Navbar() {
 
           <button
             type="button"
-            onClick={() => navigate('/account')}
-            aria-label="Login or Account"
-            className="hidden h-10 items-center gap-2 rounded-full border border-chocolate/15 bg-pure px-3.5 text-sm font-semibold text-chocolate transition hover:border-caramel hover:bg-cream-deep/60 sm:inline-flex"
-          >
-            <User className="h-4 w-4 text-caramel" strokeWidth={2} />
-            <span>Account</span>
-          </button>
-
-          <button
-            type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             className="flex h-10 w-10 items-center justify-center rounded-full text-chocolate transition hover:bg-cream-deep lg:hidden"
@@ -212,14 +198,6 @@ export default function Navbar() {
                   {item.label}
                 </Link>
               ))}
-              <Link
-                to="/account"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-2 flex items-center gap-2.5 rounded-xl bg-chocolate px-4 py-3 text-base font-semibold text-cream transition hover:bg-chocolate-dark"
-              >
-                <User className="h-4 w-4" />
-                <span>Login / My Account</span>
-              </Link>
             </div>
           </motion.nav>
         )}
